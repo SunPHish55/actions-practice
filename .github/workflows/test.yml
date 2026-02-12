@@ -1,0 +1,29 @@
+name: 測試
+
+on:
+    push:
+        branches: [main]
+
+jobs:
+    task_1:
+        runs-on: ubuntu-latest
+        steps:
+            -   name: 檢查當前路徑
+                run: echo "$(pwd)"
+    task_2:
+        runs-on: ubuntu-latest
+        steps:
+            -   name: 下載repo
+                uses: actions/checkout@v6
+
+            -   name: 顯示所有檔案
+                run: ls -al
+
+            -   name: 設定 Node.js 環境
+                uses: actions/setup-node@v6
+                with:
+                    node-version: '24'
+            
+            -   name: 檢查 Node.js 版本
+                run: node -v
+                
